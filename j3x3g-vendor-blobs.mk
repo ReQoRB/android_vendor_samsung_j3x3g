@@ -59,7 +59,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/j3x3g/proprietary/lib/soundfx/libaudioeffectoffload.so:system/lib/soundfx/libaudioeffectoffload.so \
     vendor/samsung/j3x3g/proprietary/lib/soundfx/libaudiosa_sec.so:system/lib/soundfx/libaudiosa_sec.so \
     vendor/samsung/j3x3g/proprietary/lib/soundfx/libmyspace.so:system/lib/soundfx/libmyspace.so \
-    vendor/samsung/j3x3g/proprietary/lib/modules/pskey_bt.txt:system/lib/modules/pskey_bt.txt \
     vendor/samsung/j3x3g/proprietary/lib/libsdp_crypto.so:system/lib/libsdp_crypto.so \
     vendor/samsung/j3x3g/proprietary/lib/libsec_devenc.so:system/lib/libsec_devenc.so \
     vendor/samsung/j3x3g/proprietary/lib/libsAMRNB.so:system/lib/libsAMRNB.so \
@@ -92,9 +91,45 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/j3x3g/proprietary/vendor/media/LMspeed_508.emd:system/vendor/media/LMspeed_508.emd \
     vendor/samsung/j3x3g/proprietary/vendor/media/PFFprec_600.emd:system/vendor/media/PFFprec_600.emd \
     vendor/samsung/j3x3g/proprietary/lib/libsecril-client.so:system/lib/libsecril-client.so \
-    vendor/samsung/j3x3g/proprietary/bin/rild:system/bin/rild \
     vendor/samsung/j3x3g/proprietary/etc/wifi/bcmdhd.cal:system/etc/wifi/bcmdhd.cal \
     vendor/samsung/j3x3g/proprietary/etc/wifi/mcs.ini:system/etc/wifi/mcs.ini \
     vendor/samsung/j3x3g/proprietary/etc/wifi/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf \
     vendor/samsung/j3x3g/proprietary/etc/wifi/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
     vendor/samsung/j3x3g/proprietary/etc/wifi/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf
+
+# REQO v41 BEGIN
+# Verified r5p0 Mali, stock SM-J320H camera HAL + 14 algo libs, stock 3G RIL
+PRODUCT_PACKAGES += \
+    rild \
+    phoneserver \
+    libril \
+    librilutils \
+    pskey_bt.txt
+
+PRODUCT_COPY_FILES += \
+    vendor/samsung/j3x3g/proprietary/lib/egl/libGLES_mali.so:system/lib/egl/libGLES_mali.so \
+    vendor/samsung/j3x3g/proprietary/lib/libreference-ril_sp.so:system/lib/libreference-ril_sp.so \
+    vendor/samsung/j3x3g/proprietary/lib/hw/camera.sc8830.so:system/lib/hw/camera.sc8830.so \
+    vendor/samsung/j3x3g/proprietary/lib/libAF.so:system/lib/libAF.so \
+    vendor/samsung/j3x3g/proprietary/lib/libAl_Awb.so:system/lib/libAl_Awb.so \
+    vendor/samsung/j3x3g/proprietary/lib/libAl_Awb_Sp.so:system/lib/libAl_Awb_Sp.so \
+    vendor/samsung/j3x3g/proprietary/lib/libae.so:system/lib/libae.so \
+    vendor/samsung/j3x3g/proprietary/lib/libaf_running.so:system/lib/libaf_running.so \
+    vendor/samsung/j3x3g/proprietary/lib/libaf_tune.so:system/lib/libaf_tune.so \
+    vendor/samsung/j3x3g/proprietary/lib/libawb.so:system/lib/libawb.so \
+    vendor/samsung/j3x3g/proprietary/lib/libcalibration.so:system/lib/libcalibration.so \
+    vendor/samsung/j3x3g/proprietary/lib/libdeflicker.so:system/lib/libdeflicker.so \
+    vendor/samsung/j3x3g/proprietary/lib/liblsc.so:system/lib/liblsc.so \
+    vendor/samsung/j3x3g/proprietary/lib/libmorpho_easy_hdr.so:system/lib/libmorpho_easy_hdr.so \
+    vendor/samsung/j3x3g/proprietary/lib/libsft_af_ctrl.so:system/lib/libsft_af_ctrl.so \
+    vendor/samsung/j3x3g/proprietary/lib/libspaf.so:system/lib/libspaf.so \
+    vendor/samsung/j3x3g/proprietary/lib/libynoise.so:system/lib/libynoise.so
+# REQO v41 END
+
+# REQO v45: Stock SM-J320H Broadcom BCM47520 GPS binaries
+PRODUCT_COPY_FILES += \
+    vendor/samsung/j3x3g/proprietary/bin/gpsd:system/bin/gpsd \
+    vendor/samsung/j3x3g/proprietary/bin/gps.cer:system/bin/gps.cer \
+    vendor/samsung/j3x3g/proprietary/lib/hw/gps.default.so:system/lib/hw/gps.default.so \
+    vendor/samsung/j3x3g/proprietary/lib/liblcsagent.so:system/lib/liblcsagent.so \
+    vendor/samsung/j3x3g/proprietary/lib/libgpspc.so:system/lib/libgpspc.so
